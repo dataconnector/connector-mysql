@@ -18,6 +18,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.0.1] - 2025-01-XX
+
+### Added
+
+- Initial release of MySQL Connector
+- Implementation of `DataSource` interface for batch read operations
+- Implementation of `DataStreamSource` interface for streaming read operations
+- Implementation of `DataSink` interface for batch write operations
+- Implementation of `DataStreamSink` interface for streaming write operations
+- `read()` method for executing SQL queries and retrieving results
+- `startStream()` method for streaming large result sets with forward-only cursors
+- `write()` method for batch insert operations
+- `createWriter()` method for creating stream writers
+- `MysqlStreamWriter` inner class for efficient batch write operations
+- Configuration validation via `validateConfiguration()` method
+- Connection management with automatic resource cleanup
+- Transaction support with automatic rollback on errors
+- Prepared statement support for batch inserts
+- Streaming ResultSet support with `fetchSize = Integer.MIN_VALUE` for memory-efficient processing
+- Optional `limit` parameter for streaming operations
+- Comprehensive error handling and logging
+- Metadata support via `getMetadata()` method
+- Support for MySQL Connector/J 9.5.0
+
+### Technical Details
+
+- Uses JDBC for database connectivity
+- Implements streaming with `ResultSet.TYPE_FORWARD_ONLY` and `ResultSet.CONCUR_READ_ONLY`
+- Batch operations use `PreparedStatement.addBatch()` and `executeBatch()`
+- Automatic transaction management with `setAutoCommit(false)`
+- Thread-safe connector implementation with executor service for streaming
+- Resource cleanup in finally blocks to prevent connection leaks
+
+---
+
 ## Version History
 
 ---
